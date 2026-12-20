@@ -4,7 +4,7 @@ const CFG = {
   SUPABASE_KEY: 'sb_publishable_R9z3BgzatYIkw4UgJB4d5w_d3J9htYy',   // chave pública (pode ficar no site)
   TABELA: 'inscricoes',
   ADMIN_EMAIL: 'admin@acampadentro.com',   // e-mail fixo do admin (o login pede só a senha). Crie esse usuário no Supabase.
-  SENHA_DEMO: 'admin123'   // só vale no modo demonstração (sem Supabase)
+  SENHA_DEMO: 'admin12'     // só vale no modo demonstração (sem Supabase)
 };
 
 /* Conteúdo padrão do site. Depois de publicar, você edita tudo isso

@@ -16,7 +16,7 @@ async function vagas() {
 /* ---- medidor de preenchimento ---- */
 function medidor() {
   const req = [...f.querySelectorAll('[required]')];
-  const ok = req.filter(i => i.type === 'checkbox' ? i.checked : i.value.trim() !== '').length;
+  const ok = req.filter(i => i.type === 'checkbox' ? i.checked : i.value.trim() !== '' && i.validity.valid).length;
   const p = Math.round(ok / req.length * 100), falta = req.length - ok;
   $('#pf').style.width = p + '%'; $('#pfPct').textContent = p + '%';
   $('#pfTxt').textContent = falta === 0 ? 'Tudo pronto! Pode enviar.' : `Falta${falta === 1 ? '' : 'm'} ${falta} ${falta === 1 ? 'campo' : 'campos'}`;
@@ -34,7 +34,7 @@ function restauraRascunho() {
   [...f.elements].forEach(e => { if (e.name && d[e.name] !== undefined) { if (e.type === 'checkbox') e.checked = !!d[e.name]; else { e.value = d[e.name]; if (e.value) algo = true } } });
   if (algo) $('#rasc').classList.remove('hide');
 }
-$('#rascLimpa').onclick = () => { demo.set(K_RASC, null); f.reset(); $('#rasc').classList.add('hide'); medidor() };
+$('#rascLimpa').onclick = () => { demo.set(K_RASC, null); f.reset(); Val.reset(); $('#rasc').classList.add('hide'); medidor() };
 f.addEventListener('input', () => { salvaRascunho(); medidor() });
 f.addEventListener('change', () => { salvaRascunho(); medidor() });
 f.addEventListener('invalid', () => { f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake') }, true);
@@ -68,6 +68,7 @@ $('#minhas').addEventListener('click', async e => {
 f.addEventListener('submit', async e => {
   e.preventDefault();
   const b = $('#go'), er = $('#err'); er.classList.add('hide'); b.disabled = true; b.textContent = 'Enviando…';
+  Val.finaliza();
   const fd = Object.fromEntries(new FormData(f)); delete fd.aut;
   for (const k in fd) fd[k] = String(fd[k]).trim();
   try {
@@ -76,7 +77,7 @@ f.addEventListener('submit', async e => {
     const l = demo.get(K_MINHAS) || [];
     l.unshift({cod: 'ACD-' + Math.random().toString(36).slice(2, 6).toUpperCase(), nome: fd.nome, telefone: fd.telefone, camiseta: fd.camiseta, quando: new Date().toISOString()});
     demo.set(K_MINHAS, l); demo.set(K_RASC, null);
-    f.reset(); medidor(); $('#rasc').classList.add('hide'); b.disabled = false; b.textContent = 'Garantir minha vaga';
+    f.reset(); Val.reset(); medidor(); $('#rasc').classList.add('hide'); b.disabled = false; b.textContent = 'Garantir minha vaga';
     minhas(true); window.scrollTo({top: 0, behavior: 'smooth'}); FX.confete();
   } catch (x) {
     er.textContent = 'Não deu certo: ' + (x.message || 'tente de novo') + '. Confira os dados e envie novamente.';
@@ -85,4 +86,4 @@ f.addEventListener('submit', async e => {
   }
 });
 
-(async () => { C = await db.cfg(); $('#resumo').textContent = `${C.data_texto} · ${C.local} · ${brl(C.valor)}`; restauraRascunho(); minhas(); vagas(); medidor() })();
+(async () => { C = await db.cfg(); $('#resumo').textContent = `${C.data_texto} · ${C.local} · ${brl(C.valor)}`; restauraRascunho(); Val.todos(); minhas(); vagas(); medidor() })();

@@ -35,3 +35,9 @@ legend em{font-style:normal;color:#4b8a17}
 .draftnote{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#e5f3cf;color:#26421d;border-radius:12px;padding:10px 14px;margin-bottom:16px;font-weight:800;font-size:14px}
 .draftnote button{background:none;border:0;text-decoration:underline;font:inherit;cursor:pointer;color:inherit}
 @media(max-width:640px){.ticket{grid-template-columns:1fr}.tk-side{border-left:0;border-top:4px dashed #c9d1b3}}
+
+/* validação dos campos */
+label.good input,label.good textarea,label.good select{border-color:var(--gr)}
+label.bad input,label.bad textarea,label.bad select{border-color:#d33;background:#fff5f4}
+.msg{color:#b3261e;font-size:13px;font-weight:800}
+.cnt{align-self:flex-end;font-size:12px;color:#6a7a62;font-weight:700}

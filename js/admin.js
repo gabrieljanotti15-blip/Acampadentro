@@ -181,3 +181,13 @@ $('#tCont').addEventListener('submit', async e => {
   try { await db.saveCfg(d); C = {...DEF, ...d}; tudo(); toast('Salvo! O site já mostra o novo conteúdo.') }
   catch (x) { toast('Erro ao salvar: ' + x.message, 1) }
 });
+
+/* ---- trocar a senha do painel ---- */
+$('#fSenha').addEventListener('submit', async e => {
+  e.preventDefault();
+  const v = $('#nSenha').value;
+  if (!sb) return toast('No modo demonstração a senha fica no js/config.js', 1);
+  const {error} = await sb.auth.updateUser({password: v});
+  if (error) return toast('Não deu certo: ' + error.message, 1);
+  $('#nSenha').value = ''; toast('Senha trocada! Use a nova no próximo login.');
+});

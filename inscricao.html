@@ -32,25 +32,25 @@
   <form id="f" autocomplete="on">
     <fieldset>
       <legend>Quem vai <em>acampar?</em></legend>
-      <label class="full">Nome completo<input name="nome" required maxlength="120" autocomplete="name"></label>
-      <label>Data de nascimento<input name="nascimento" type="date" required></label>
+      <label class="full">Nome completo<small>Só letras: nome e sobrenome</small><input name="nome" data-tipo="nome" autocapitalize="words" placeholder="Ex.: João da Silva" required maxlength="120" autocomplete="name"></label>
+      <label>Data de nascimento<input name="nascimento" data-tipo="data" type="date" required></label>
       <label>Tamanho da camiseta<select name="camiseta" required><option value="">Escolha…</option><option>PP</option><option>P</option><option>M</option><option>G</option><option>GG</option><option>XG</option></select></label>
-      <label>Seu WhatsApp<input name="telefone" type="tel" inputmode="tel" required placeholder="(21) 99999-9999" autocomplete="tel"></label>
-      <label>E-mail (Gmail)<input name="email" type="email" required placeholder="voce@gmail.com" autocomplete="email"></label>
-      <label class="full">Igreja / célula / grupo<input name="igreja" maxlength="80"></label>
+      <label>Seu WhatsApp<small>Só números, com DDD</small><input name="telefone" data-tipo="tel" type="tel" inputmode="numeric" maxlength="15" required placeholder="(21) 99999-9999" autocomplete="tel"></label>
+      <label>E-mail (Gmail)<input name="email" data-tipo="email" autocapitalize="none" spellcheck="false" type="email" required placeholder="voce@gmail.com" autocomplete="email"></label>
+      <label class="full">Igreja / célula / grupo<input name="igreja" data-tipo="igreja" autocapitalize="words" placeholder="Ex.: Igreja Batista Central" maxlength="80"></label>
     </fieldset>
     <fieldset>
       <legend>Contato dos <em>pais ou responsáveis</em></legend>
-      <label>Nome do responsável<input name="nome_pais" required maxlength="120"></label>
-      <label>Telefone do responsável<input name="telefone_pais" type="tel" inputmode="tel" required placeholder="(21) 99999-9999"></label>
+      <label>Nome do responsável<small>Só letras: nome e sobrenome</small><input name="nome_pais" data-tipo="nome" autocapitalize="words" placeholder="Ex.: Ana Souza" required maxlength="120"></label>
+      <label>Telefone do responsável<small>Só números, com DDD</small><input name="telefone_pais" data-tipo="tel" type="tel" inputmode="numeric" maxlength="15" required placeholder="(21) 99999-9999"></label>
     </fieldset>
     <fieldset>
       <legend>Saúde e <em>cuidados</em></legend>
       <p class="hint">Essas informações ficam só com a liderança e ajudam a cuidar de você no acampamento. Se não tiver, escreva “Não”.</p>
-      <label class="full">Toma algum medicamento? Qual e em qual horário?<textarea name="medicamento" required></textarea></label>
-      <label>Tem alguma alergia?<small>Alimentos, remédios, picadas, poeira…</small><textarea name="alergia" required></textarea></label>
-      <label>Tem alguma restrição?<small>Alimentar, física ou de atividades</small><textarea name="restricao" required></textarea></label>
-      <label class="full">Algo mais que a gente precise saber? <small>(opcional)</small><textarea name="obs"></textarea></label>
+      <label class="full">Toma algum medicamento? Qual e em qual horário?<textarea name="medicamento" data-tipo="texto" maxlength="300" placeholder="Ex.: Dipirona 20 gotas às 8h. Ou escreva Não." required></textarea></label>
+      <label>Tem alguma alergia?<small>Alimentos, remédios, picadas, poeira…</small><textarea name="alergia" data-tipo="texto" maxlength="300" placeholder="Ex.: Amendoim, picada de abelha. Ou escreva Não." required></textarea></label>
+      <label>Tem alguma restrição?<small>Alimentar, física ou de atividades</small><textarea name="restricao" data-tipo="texto" maxlength="300" placeholder="Ex.: Não come carne de porco. Ou escreva Não." required></textarea></label>
+      <label class="full">Algo mais que a gente precise saber? <small>(opcional)</small><textarea name="obs" data-tipo="texto" maxlength="300" placeholder="Opcional"></textarea></label>
     </fieldset>
     <label class="chk full" style="margin-bottom:20px"><input type="checkbox" name="aut" required> Os responsáveis estão cientes e autorizam a participação no Acampadentro.</label>
     <button class="btn full" id="go">Garantir minha vaga</button>
@@ -64,6 +64,7 @@
 <script src="js/common.js"></script>
 <script src="js/db.js"></script>
 <script src="js/fx.js"></script>
+<script src="js/validacao.js"></script>
 <script src="js/ticket.js"></script>
 <script src="js/inscricao.js"></script>
 </body>
