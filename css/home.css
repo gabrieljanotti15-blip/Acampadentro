@@ -52,3 +52,20 @@
 .tl div:before{background:var(--dk2);border:4px solid rgba(108,181,42,.45);transition:transform .35s,background .35s,border-color .35s,box-shadow .35s}
 .tl div.on:before{background:var(--cr);border-color:var(--gr2);box-shadow:0 0 14px var(--gr2);transform:scale(1.2)}
 .tl b{color:var(--mu);transition:color .35s}.tl div.on b{color:var(--gr2)}
+
+/* raios de luz girando atrás da logo */
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;left:50%;top:8%;width:1300px;height:1300px;margin-left:-650px;z-index:-1;background:repeating-conic-gradient(rgba(143,212,61,.11) 0 7deg,transparent 7deg 22deg);-webkit-mask:radial-gradient(closest-side,#000 5%,transparent 72%);mask:radial-gradient(closest-side,#000 5%,transparent 72%);animation:spin 70s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* "Sobre" como papel rasgado, igual à arte */
+.paper{background:var(--cr);color:#1b2a1a;position:relative;margin:50px 0;padding:80px 0}
+.paper:before,.paper:after{content:"";position:absolute;left:0;right:0;height:20px;background:linear-gradient(135deg,var(--cr) 25%,transparent 25%) -10px 0,linear-gradient(225deg,var(--cr) 25%,transparent 25%) -10px 0;background-size:20px 20px}
+.paper:before{top:-19px}.paper:after{bottom:-19px;transform:scaleY(-1)}
+.paper .tag{border-color:var(--dk)}
+.paper .sobre p:first-child{font-size:23px;line-height:1.5;color:#10300f}
+/* chamada final em faixa verde */
+.final .wrap{background:var(--gr);color:var(--dk);border:5px solid var(--cr);border-radius:28px;padding:54px 20px;transform:rotate(-1deg);box-shadow:10px 10px 0 var(--dk);max-width:860px}
+.final.rv.in,.final .wrap.in{transform:rotate(-1deg)}
+.final p{color:#1c3a14;font-weight:800}
+.final .btn{background:var(--dk);color:var(--cr);outline-color:var(--cr)}
+.aviso{background:var(--gr2);color:var(--dk);text-align:center;font-weight:800;padding:8px 14px}.aviso a{color:var(--dk)}

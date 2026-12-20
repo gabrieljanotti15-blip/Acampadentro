@@ -13,7 +13,7 @@ function render() {
     ['Onde', `<b>${esc(C.local)}</b>`],
     ['Investimento', `<b data-count="${C.valor}" data-fmt="brl">${brl(0)}</b>`],
     ['Vagas', `<b id="vgTxt" data-count="${C.vagas}" data-suf=" no total">0 no total</b>`]
-  ].map(([l, b]) => `<div data-tilt><small>${l}</small>${b}</div>`).join('');
+  ].map(([l, b], i) => `<div data-tilt style="--i:${i}"><small>${l}</small>${b}</div>`).join('');
   $('#sobreT').textContent = C.sobre_titulo;
   $('#sobreTx').innerHTML = String(C.sobre).split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join('');
   const g = {};
@@ -77,6 +77,14 @@ async function vagas() {
     const c = $('#vgTxt'); c.removeAttribute('data-count');
     FX.contar(c, r, fmt); FX.contar($('#restam'), r, fmt);
   } catch {}
+}
+
+/* quem já se inscreveu neste aparelho vê um aviso */
+const minhas = demo.get('acd_minhas') || [];
+if (minhas.length) {
+  $('#aviso').innerHTML = `Você já está inscrito, ${esc(String(minhas[0].nome).split(' ')[0])}! <a href="inscricao.html">Ver minha inscrição</a>`;
+  $('#aviso').classList.remove('hide');
+  document.querySelectorAll('a.btn[href="inscricao.html"]').forEach(a => { if (a.textContent.trim() !== 'Inscreva-se') a.textContent = 'Ver minha inscrição' });
 }
 
 (async () => { C = await db.cfg(); render(); vagas() })();

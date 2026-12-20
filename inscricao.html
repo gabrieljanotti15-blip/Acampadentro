@@ -21,10 +21,13 @@
 <main><section><div class="wrap formbox">
   <h1 class="tag">Garanta sua vaga</h1>
   <p class="resumo" id="resumo"></p>
+  <section id="minhas" class="hide" aria-live="polite"></section>
+  <div id="formArea">
   <div class="vagas" aria-live="polite">
     <div class="row"><span id="vTxt">Carregando vagas…</span><span id="vVal"></span></div>
     <div class="bar"><i id="vBar" style="width:0"></i></div>
   </div>
+  <div class="draftnote hide" id="rasc"><span>Recuperamos o que você já tinha preenchido neste aparelho.</span><button type="button" id="rascLimpa">Limpar</button></div>
   <div class="meter"><div><span id="pfTxt">Preencha os campos obrigatórios</span><b id="pfPct">0%</b></div><div class="bar"><i id="pf" style="width:0"></i></div></div>
   <form id="f" autocomplete="on">
     <fieldset>
@@ -53,12 +56,6 @@
     <button class="btn full" id="go">Garantir minha vaga</button>
     <p class="err hide" id="err"></p>
   </form>
-  <div class="card ok hide" id="done">
-    <h2>Inscrição feita!</h2>
-    <p style="margin-top:8px">Sua vaga está reservada. Para confirmar, faça o pagamento e avise a liderança.</p>
-    <div class="pix hide" id="pixBox"><small>Pix · <span id="pixVal"></span></small><b id="pixKey"></b><button class="btn sm" style="margin-top:10px" id="pixCp">Copiar chave</button></div>
-    <a class="btn alt hide" id="wa" target="_blank" rel="noopener">Enviar comprovante no WhatsApp</a>
-    <p style="margin-top:18px"><a class="btn sm" href="index.html">Voltar ao site</a></p>
   </div>
 </div></section></main>
 <footer>Acampadentro Enraizados</footer>
@@ -67,6 +64,7 @@
 <script src="js/common.js"></script>
 <script src="js/db.js"></script>
 <script src="js/fx.js"></script>
+<script src="js/ticket.js"></script>
 <script src="js/inscricao.js"></script>
 </body>
 </html>

@@ -48,7 +48,7 @@ const FX = {
 
   /* vaga-lumes: partículas que flutuam e são atraídas pela lanterna */
   vagalumes() {
-    const c = document.createElement('canvas'); c.id = 'fly'; document.body.prepend(c);
+    const c = document.createElement('canvas'); c.id = 'fly'; document.body.append(c);
     const g = c.getContext('2d'), D = Math.min(devicePixelRatio || 1, 2); let W, H;
     const rs = () => { W = innerWidth; H = innerHeight; c.width = W * D; c.height = H * D; c.style.width = W + 'px'; c.style.height = H + 'px'; g.setTransform(D, 0, 0, D, 0, 0) };
     rs(); addEventListener('resize', rs);
@@ -67,6 +67,22 @@ const FX = {
       }
       requestAnimationFrame(f);
     })();
+  },
+
+  /* floresta e montanhas no rodapé, com efeito de profundidade ao rolar */
+  floresta() {
+    const NS = 'http://www.w3.org/2000/svg', W = 1600, B = 300, rnd = (a, b) => a + Math.random() * (b - a);
+    const pinos = (min, max, p) => { let d = `M0 ${B}`; for (let x = 0; x < W; x += p) { const h = rnd(min, max); d += `L${x} ${B}L${x + p * .12} ${B - h * .38}L${x + p * .28} ${B - h * .38}L${x + p * .5} ${B - h}L${x + p * .72} ${B - h * .38}L${x + p * .88} ${B - h * .38}L${x + p} ${B}` } return d + `L${W} ${B}Z` };
+    let m = '', neve = '';
+    [[260, 190, 270], [770, 250, 310], [1270, 210, 280]].forEach(([x, h, w]) => { const t = B - h, k = .26; m += `M${x - w} ${B}L${x} ${t}L${x + w} ${B}Z`; neve += `M${x} ${t}L${x + w * k} ${t + h * k}L${x + w * k * .55} ${t + h * k * .8}L${x} ${t + h * k * 1.05}L${x - w * k * .5} ${t + h * k * .8}L${x - w * k} ${t + h * k}Z` });
+    const svg = document.createElementNS(NS, 'svg'); svg.id = 'forest'; svg.setAttribute('viewBox', `0 0 ${W} ${B}`); svg.setAttribute('preserveAspectRatio', 'xMidYMax slice'); svg.setAttribute('aria-hidden', 'true');
+    const camada = (paths, v) => { const g = document.createElementNS(NS, 'g'); g.dataset.v = v; paths.forEach(([d, fill, op]) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', d); p.setAttribute('fill', fill); if (op) p.setAttribute('opacity', op); g.append(p) }); svg.append(g); return g };
+    const L = [camada([[m, '#123018', .95], [neve, '#f6ecd3', .5]], -.03), camada([[pinos(110, 220, 46), '#14391b']], .02), camada([[pinos(60, 140, 34), '#08170b']], .06)];
+    document.body.append(svg);
+    if (FX.calmo) return;
+    let t = false;
+    const f = () => { t = false; const s = Math.min(scrollY, 1500); L.forEach(g => g.style.transform = `translateY(${s * g.dataset.v}px)`) };
+    addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(f) } }, {passive: true});
   },
 
   /* botões magnéticos + ondinha ao clicar */
@@ -125,4 +141,5 @@ const FX = {
   }
 };
 FX.barra(); FX.luz(); FX.botoes(); FX.inclinar(); FX.transicao();
+if (FX.on) FX.floresta();
 if (FX.on && !FX.calmo) FX.vagalumes();

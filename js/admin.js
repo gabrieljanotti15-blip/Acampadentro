@@ -9,6 +9,8 @@ const ha = d => { const m = Math.floor((Date.now() - new Date(d)) / 6e4); return
 const toast = (m, erro) => { const t = document.createElement('div'); t.className = 'toast' + (erro ? ' erro' : ''); t.textContent = m; $('#toasts').append(t); setTimeout(() => t.remove(), 3200) };
 const num = (el, v) => { if (el.dataset.v === undefined && primeira) FX.contar(el, v); else { el._c = (el._c || 0) + 1; el.textContent = v } el.dataset.v = v };
 const larg = (el, p) => setTimeout(() => el.style.width = Math.min(Math.max(p, 0), 100) + '%', 60);
+const ini = n => String(n || '?').trim().split(/\s+/).slice(0, 2).map(x => x[0]).join('').toUpperCase();
+const cobrar = r => { const b = wa(r.telefone_pais || r.telefone); if (b === '#') return '#'; return b + '?text=' + encodeURIComponent(`Oi! Aqui é da liderança do Acampadentro. Falta confirmar o pagamento da inscrição de ${r.nome} (${brl(C.valor)}).${C.pix ? ' Pix: ' + C.pix + '.' : ''} Qualquer dúvida é só falar!`) };
 const pagoBtn = r => `<button class="pay ${r.pago ? 'y' : 'n'}" data-id="${r.id}">${r.pago ? 'Pago' : 'Pendente'}</button>`;
 
 /* ---- entrada: sem login volta para a tela de entrada ---- */
@@ -39,13 +41,23 @@ async function carregar() {
 function tudo() { resumo(); tabela(); saude(); if (aberto) ficha(aberto); primeira = false }
 
 /* ---- RESUMO ---- */
+function anel(el, p) {
+  el.innerHTML = `<svg viewBox="0 0 120 120" class="ring"><circle class="rb" cx="60" cy="60" r="50"/><circle class="rf" cx="60" cy="60" r="50" pathLength="100"/><text x="60" y="69" text-anchor="middle">${Math.round(p)}%</text></svg>`;
+  setTimeout(() => el.querySelector('.rf').style.strokeDasharray = `${Math.min(p, 100)} 100`, 80);
+}
 function resumo() {
   const n = rows.length, pg = rows.filter(r => r.pago).length, pend = n - pg, sa = rows.filter(r => atenc(r).length).length;
   $('#nIns').textContent = n; $('#nSau').textContent = sa;
-  num($('#rIns'), n); $('#rDe').textContent = `de ${C.vagas} vagas`; larg($('#rBarV'), n / C.vagas * 100);
-  $('#rLivres').innerHTML = `<b>${Math.max(C.vagas - n, 0)}</b> vagas livres`;
-  num($('#rPag'), pg); $('#rDePag').textContent = `de ${n} já pagaram`; larg($('#rBarP'), n ? pg / n * 100 : 0);
-  $('#rGrana').innerHTML = `Recebido <b>${brl(pg * C.valor)}</b> · A receber <b>${brl(pend * C.valor)}</b>`;
+  num($('#kIns'), n); num($('#kLiv'), Math.max(C.vagas - n, 0)); num($('#kPag'), pg);
+  { const k = $('#kRec'); if (primeira) FX.contar(k, pend * C.valor, v => brl(Math.round(v))); else { k._c = (k._c || 0) + 1; k.textContent = brl(pend * C.valor) } }
+  const pv = C.vagas ? n / C.vagas * 100 : 0, pp = n ? pg / n * 100 : 0;
+  anel($('#ringV'), pv); anel($('#ringP'), pp);
+  $('#rVT').innerHTML = `<b>${n}</b> de ${C.vagas} vagas<br>${Math.max(C.vagas - n, 0)} ainda livres`;
+  $('#rPT').innerHTML = `<b>${pg}</b> de ${n} pagaram<br>Recebido: <b>${brl(pg * C.valor)}</b>`;
+  const dias = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); return [d.toLocaleDateString('pt-BR', {day: '2-digit', month: '2-digit'}), rows.filter(r => new Date(r.created_at).toDateString() === d.toDateString()).length] });
+  const mxd = Math.max(1, ...dias.map(d => d[1]));
+  $('#rDias').innerHTML = dias.map(([l, c]) => `<div class="dcol"><b>${c}</b><div class="dbar"><i data-h="${c / mxd * 100}"></i></div><small>${l}</small></div>`).join('');
+  document.querySelectorAll('#rDias i').forEach(i => setTimeout(() => i.style.height = Math.max(+i.dataset.h, 4) + '%', 80));
   const at = [];
   if (pend) at.push(`<div class="at"><span><b>${pend}</b> ${pend === 1 ? 'pessoa ainda não pagou' : 'pessoas ainda não pagaram'}</span><button class="lk" data-go="inscritos" data-f="0">Ver quem falta</button></div>`);
   if (sa) at.push(`<div class="at"><span><b>${sa}</b> ${sa === 1 ? 'pessoa com' : 'pessoas com'} medicamento, alergia ou restrição</span><button class="lk" data-go="saude">Ver cuidados</button></div>`);
@@ -55,24 +67,27 @@ function resumo() {
   const mx = Math.max(1, ...Object.values(c));
   $('#rCam').innerHTML = n ? TAMS.map(t => `<div class="cam"><span>${t}</span><div class="bar"><i data-w="${(c[t] || 0) / mx * 100}"></i></div><span>${c[t] || 0}</span></div>`).join('') : '<p class="vazio">Sem inscrições.</p>';
   document.querySelectorAll('#rCam i').forEach(i => larg(i, +i.dataset.w));
-  $('#rUlt').innerHTML = rows.slice(0, 5).map(r => `<div class="ult"><b>${esc(r.nome)}</b><small>${ha(r.created_at)}</small></div>`).join('') || '<p class="vazio">Sem inscrições.</p>';
+  $('#rUlt').innerHTML = rows.slice(0, 5).map(r => `<div class="ult"><span class="who"><span class="av">${ini(r.nome)}</span><b>${esc(r.nome)}</b></span><small>${ha(r.created_at)}</small></div>`).join('') || '<p class="vazio">Sem inscrições.</p>';
 }
 
 /* ---- INSCRITOS ---- */
 function tabela() {
   const n = rows.length, pg = rows.filter(r => r.pago).length;
   $('#fPag').innerHTML = [['', 'Todos', n], ['1', 'Pagos', pg], ['0', 'Não pagos', n - pg]].map(([v, l, c]) => `<button data-f="${v}" class="${fPag === v ? 'on' : ''}">${l} (${c})</button>`).join('');
-  const q = $('#q').value.toLowerCase();
+  const q = $('#q').value.toLowerCase(), o = $('#ord').value;
   const l = rows.filter(r => (!fPag || +!!r.pago === +fPag) && [r.nome, r.telefone, r.email].join(' ').toLowerCase().includes(q));
+  if (o === 'nome') l.sort((a, b) => String(a.nome).localeCompare(b.nome, 'pt-BR')); else if (o === 'pend') l.sort((a, b) => (+!!a.pago) - (+!!b.pago));
   $('#tb').innerHTML = l.length ? l.map(r => { const a = atenc(r).length; return `<tr class="row" data-id="${r.id}">
-    <td><b>${esc(r.nome)}</b><small>${idade(r.nascimento)} anos${r.igreja ? ' · ' + esc(r.igreja) : ''}</small></td>
-    <td>${esc(r.telefone)}</td><td>${pagoBtn(r)}</td>
+    <td><div class="who"><span class="av">${ini(r.nome)}</span><div><b>${esc(r.nome)}</b><small>${idade(r.nascimento)} anos${r.igreja ? ' · ' + esc(r.igreja) : ''}</small></div></div></td>
+    <td>${esc(r.telefone)}</td>
+    <td><div class="pc">${pagoBtn(r)}${r.pago ? '' : `<a class="cob" href="${cobrar(r)}" target="_blank" rel="noopener">Cobrar</a>`}</div></td>
     <td>${a ? `<span class="flag">${a} ${a === 1 ? 'item' : 'itens'}</span>` : '<small>Nada</small>'}</td></tr>` }).join('')
     : `<tr><td colspan="4" class="empty">${n ? 'Ninguém encontrado com esse filtro.' : 'Nenhuma inscrição ainda.'}</td></tr>`;
 }
 $('#fPag').onclick = e => { const b = e.target.closest('button'); if (b) { fPag = b.dataset.f; tabela() } };
-$('#q').oninput = tabela;
+$('#q').oninput = $('#ord').onchange = tabela;
 $('#tb').onclick = async e => {
+  if (e.target.closest('a')) return;
   const p = e.target.closest('.pay');
   if (p) { e.stopPropagation(); return alternar(p.dataset.id) }
   const t = e.target.closest('tr.row'); if (t) ficha(t.dataset.id);
@@ -90,7 +105,7 @@ function ficha(id) {
   aberto = id;
   $('#drBody').innerHTML = `<button class="dx" data-close>Fechar</button>
     <h2 class="lilita">${esc(r.nome)}</h2><p class="sub">${idade(r.nascimento)} anos · inscrito ${ha(r.created_at)}</p>
-    <div class="dsec"><h4>Pagamento</h4><div class="prow">${pagoBtn(r)}<button class="btn sm" data-pay="${r.id}">${r.pago ? 'Desfazer pagamento' : 'Marcar como pago'}</button></div><small>Valor da inscrição: ${brl(C.valor)}</small></div>
+    <div class="dsec"><h4>Pagamento</h4><div class="prow">${pagoBtn(r)}<button class="btn sm" data-pay="${r.id}">${r.pago ? 'Desfazer pagamento' : 'Marcar como pago'}</button>${r.pago ? '' : `<a class="btn sm alt" href="${cobrar(r)}" target="_blank" rel="noopener">Cobrar no WhatsApp</a>`}</div><small>Valor da inscrição: ${brl(C.valor)}</small></div>
     <div class="dsec"><h4>Participante</h4>
       ${kv('Nascimento', r.nascimento ? new Date(r.nascimento + 'T12:00').toLocaleDateString('pt-BR') : '')}${kv('Camiseta', r.camiseta)}${kv('Igreja / célula', r.igreja)}
       ${kv('WhatsApp', r.telefone && `<a href="${wa(r.telefone)}" target="_blank" rel="noopener">${esc(r.telefone)}</a>`, {html: 1})}${kv('E-mail', r.email)}</div>

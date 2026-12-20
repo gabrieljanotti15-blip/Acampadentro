@@ -15,8 +15,8 @@ const db = {
 };
 /* login do admin */
 const auth = {
-  async entrar(email, senha) {
-    if (sb) { const {error} = await sb.auth.signInWithPassword({email, password: senha}); if (error) throw new Error('E-mail ou senha incorretos.'); return }
+  async entrar(senha) {
+    if (sb) { const {error} = await sb.auth.signInWithPassword({email: CFG.ADMIN_EMAIL, password: senha}); if (error) throw new Error('Senha incorreta.'); return }
     if (senha !== CFG.SENHA_DEMO) throw new Error('Senha incorreta.');
     sessionStorage.setItem('acd_adm', '1');
   },

@@ -34,14 +34,17 @@
     <section class="view on" id="v-resumo">
       <h2 class="vt">Resumo</h2>
       <p class="help">Uma visão geral das inscrições e dos pagamentos. Os números atualizam sozinhos quando você marca um pagamento.</p>
-      <div class="grid2">
-        <div class="box"><h3>Vagas</h3>
-          <p class="big"><b id="rIns">0</b> <span id="rDe"></span></p>
-          <div class="bar"><i id="rBarV"></i></div><small id="rLivres"></small></div>
-        <div class="box"><h3>Pagamentos</h3>
-          <p class="big"><b id="rPag">0</b> <span id="rDePag"></span></p>
-          <div class="bar"><i id="rBarP"></i></div><small id="rGrana"></small></div>
+      <div class="kpis">
+        <div class="kpi"><small>Inscritos</small><b id="kIns">0</b></div>
+        <div class="kpi"><small>Vagas livres</small><b id="kLiv">0</b></div>
+        <div class="kpi ok"><small>Pagamentos confirmados</small><b id="kPag">0</b></div>
+        <div class="kpi warn"><small>A receber</small><b id="kRec">R$ 0</b></div>
       </div>
+      <div class="grid2">
+        <div class="box ringbox"><div><h3>Vagas preenchidas</h3><p class="sm" id="rVT"></p></div><div id="ringV"></div></div>
+        <div class="box ringbox"><div><h3>Pagamentos</h3><p class="sm" id="rPT"></p></div><div id="ringP"></div></div>
+      </div>
+      <div class="box" style="margin-bottom:16px"><h3>Inscrições nos últimos 7 dias</h3><div class="dias" id="rDias"></div></div>
       <div class="box" style="margin-bottom:16px"><h3>Precisa da sua atenção</h3><div id="rAt"></div></div>
       <div class="grid2">
         <div class="box"><h3>Camisetas por tamanho</h3><div id="rCam"></div></div>
@@ -56,9 +59,10 @@
       <div class="tools">
         <div class="fc" id="fPag"></div>
         <input type="search" id="q" placeholder="Buscar por nome, telefone ou e-mail">
+        <select id="ord" aria-label="Ordenar"><option value="rec">Mais recentes</option><option value="nome">Nome (A-Z)</option><option value="pend">Pendentes primeiro</option></select>
         <button class="btn sm" id="xl">Baixar planilha Excel</button>
       </div>
-      <div class="tbl"><table><thead><tr><th>Nome</th><th>WhatsApp</th><th>Pagamento</th><th>Saúde</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <div class="tbl"><table><thead><tr><th>Nome</th><th>WhatsApp</th><th>Pagamento e cobrança</th><th>Saúde</th></tr></thead><tbody id="tb"></tbody></table></div>
     </section>
 
     <!-- SAÚDE -->

@@ -22,3 +22,16 @@ legend em{font-style:normal;color:#4b8a17}
 .meter>div:first-child{display:flex;justify-content:space-between;font-weight:800;font-size:14px}
 .meter .bar{height:10px;margin-top:6px}
 .meter.ok{border-color:var(--gr2);box-shadow:0 0 18px rgba(143,212,61,.5)}
+
+/* inscrições salvas no aparelho */
+.okbox{text-align:center;margin-bottom:18px}.okbox h2{font-size:38px;color:var(--dk)}
+.ticket{display:grid;grid-template-columns:1fr auto;background:var(--cr);color:var(--dk);border-radius:20px;margin-bottom:16px;box-shadow:6px 6px 0 var(--gr);overflow:hidden}
+.tk-main{padding:20px 22px}.tk-main small{font-weight:800;color:#4b8a17;text-transform:uppercase;letter-spacing:2px;font-size:12px}
+.tk-main b{display:block;font:400 30px/1.1 'Lilita One';word-break:break-word}.tk-main span{display:block;color:#5a6a52;font-weight:800}
+.tk-main em{display:inline-block;margin-top:10px;font-style:normal;background:#ffe9a8;color:#6b4b00;font-weight:800;font-size:13px;padding:2px 12px;border-radius:99px}
+.tk-side{border-left:4px dashed #c9d1b3;padding:18px;display:grid;gap:10px;align-content:center;min-width:220px}
+.pixm{background:#e5f3cf;border:2px dashed var(--gr);border-radius:12px;padding:8px 10px;word-break:break-all;font-weight:800;font-size:14px}
+.rm{background:none;border:0;color:#6a7a62;font:700 12px Nunito;text-decoration:underline;cursor:pointer}
+.draftnote{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#e5f3cf;color:#26421d;border-radius:12px;padding:10px 14px;margin-bottom:16px;font-weight:800;font-size:14px}
+.draftnote button{background:none;border:0;text-decoration:underline;font:inherit;cursor:pointer;color:inherit}
+@media(max-width:640px){.ticket{grid-template-columns:1fr}.tk-side{border-left:0;border-top:4px dashed #c9d1b3}}

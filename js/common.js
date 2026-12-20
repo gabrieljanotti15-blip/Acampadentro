@@ -11,5 +11,5 @@ const idade = d => { if (!d) return ''; const b = new Date(d), n = new Date(); l
 let io;
 function observe() {
   io = io || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), {threshold: .12});
-  document.querySelectorAll('.rv:not(.in)').forEach((el, i) => { el.style.transitionDelay = (el.closest('.tl') ? (i % 8) * 70 : 0) + 'ms'; io.observe(el) });
+  document.querySelectorAll('.rv:not(.in)').forEach((el, i) => { const p = el.parentElement; el.style.transitionDelay = (el.closest('.tl') || p.classList.contains('chips') ? [...p.children].indexOf(el) * 70 : 0) + 'ms'; io.observe(el) });
 }
