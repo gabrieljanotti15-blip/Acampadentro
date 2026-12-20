@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e2412">
+<link rel="icon" href="assets/logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/form.css">
+<title>Inscrição · Acampadentro Enraizados</title>
+</head>
+<body data-fx="on">
+<div id="spot"></div>
+<header class="nav"><div class="wrap">
+  <a href="index.html"><img src="assets/logo.webp" alt="Acampadentro Enraizados"></a>
+  <a class="btn sm alt" href="index.html" style="margin-left:auto">Voltar ao evento</a>
+</div></header>
+
+<main><section><div class="wrap formbox">
+  <h1 class="tag">Garanta sua vaga</h1>
+  <p class="resumo" id="resumo"></p>
+  <div class="vagas" aria-live="polite">
+    <div class="row"><span id="vTxt">Carregando vagas…</span><span id="vVal"></span></div>
+    <div class="bar"><i id="vBar" style="width:0"></i></div>
+  </div>
+  <div class="meter"><div><span id="pfTxt">Preencha os campos obrigatórios</span><b id="pfPct">0%</b></div><div class="bar"><i id="pf" style="width:0"></i></div></div>
+  <form id="f" autocomplete="on">
+    <fieldset>
+      <legend>Quem vai <em>acampar?</em></legend>
+      <label class="full">Nome completo<input name="nome" required maxlength="120" autocomplete="name"></label>
+      <label>Data de nascimento<input name="nascimento" type="date" required></label>
+      <label>Tamanho da camiseta<select name="camiseta" required><option value="">Escolha…</option><option>PP</option><option>P</option><option>M</option><option>G</option><option>GG</option><option>XG</option></select></label>
+      <label>Seu WhatsApp<input name="telefone" type="tel" inputmode="tel" required placeholder="(21) 99999-9999" autocomplete="tel"></label>
+      <label>E-mail (Gmail)<input name="email" type="email" required placeholder="voce@gmail.com" autocomplete="email"></label>
+      <label class="full">Igreja / célula / grupo<input name="igreja" maxlength="80"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Contato dos <em>pais ou responsáveis</em></legend>
+      <label>Nome do responsável<input name="nome_pais" required maxlength="120"></label>
+      <label>Telefone do responsável<input name="telefone_pais" type="tel" inputmode="tel" required placeholder="(21) 99999-9999"></label>
+    </fieldset>
+    <fieldset>
+      <legend>Saúde e <em>cuidados</em></legend>
+      <p class="hint">Essas informações ficam só com a liderança e ajudam a cuidar de você no acampamento. Se não tiver, escreva “Não”.</p>
+      <label class="full">Toma algum medicamento? Qual e em qual horário?<textarea name="medicamento" required></textarea></label>
+      <label>Tem alguma alergia?<small>Alimentos, remédios, picadas, poeira…</small><textarea name="alergia" required></textarea></label>
+      <label>Tem alguma restrição?<small>Alimentar, física ou de atividades</small><textarea name="restricao" required></textarea></label>
+      <label class="full">Algo mais que a gente precise saber? <small>(opcional)</small><textarea name="obs"></textarea></label>
+    </fieldset>
+    <label class="chk full" style="margin-bottom:20px"><input type="checkbox" name="aut" required> Os responsáveis estão cientes e autorizam a participação no Acampadentro.</label>
+    <button class="btn full" id="go">Garantir minha vaga</button>
+    <p class="err hide" id="err"></p>
+  </form>
+  <div class="card ok hide" id="done">
+    <h2>Inscrição feita!</h2>
+    <p style="margin-top:8px">Sua vaga está reservada. Para confirmar, faça o pagamento e avise a liderança.</p>
+    <div class="pix hide" id="pixBox"><small>Pix · <span id="pixVal"></span></small><b id="pixKey"></b><button class="btn sm" style="margin-top:10px" id="pixCp">Copiar chave</button></div>
+    <a class="btn alt hide" id="wa" target="_blank" rel="noopener">Enviar comprovante no WhatsApp</a>
+    <p style="margin-top:18px"><a class="btn sm" href="index.html">Voltar ao site</a></p>
+  </div>
+</div></section></main>
+<footer>Acampadentro Enraizados</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/db.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/inscricao.js"></script>
+</body>
+</html>

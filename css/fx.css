@@ -1,0 +1,18 @@
+/* ===== ANIMAÇÕES (combina com js/fx.js) ===== */
+body{animation:pagein .6s both}
+@keyframes pagein{from{opacity:0}}
+body.saindo{opacity:0;transition:opacity .25s}
+#prog{position:fixed;top:0;left:0;height:5px;width:100%;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,var(--gr),var(--gr2),var(--cr));z-index:50;box-shadow:0 0 12px var(--gr2)}
+#fly{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.btn{position:relative;overflow:hidden;transition:transform .12s,box-shadow .12s,background .2s,translate .25s}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);transform:scale(0);animation:rip .65s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+[data-tilt]{transition:transform .25s ease-out;will-change:transform}
+.w{display:inline-block;opacity:0;margin-right:.28em;animation:word .7s cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes word{from{transform:translateY(22px) rotate(5deg)}to{opacity:1;transform:none}}
+.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.pop{animation:pop .6s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{opacity:0;transform:scale(.7) rotate(-3deg)}}
+.flip{animation:flip .45s}
+@keyframes flip{from{transform:rotateX(90deg);opacity:.2}}

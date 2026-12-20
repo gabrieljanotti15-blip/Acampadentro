@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e2412">
+<link rel="icon" href="assets/logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/admin.css">
+<title>Entrar · Liderança</title>
+<meta name="robots" content="noindex">
+</head>
+<body data-fx="on">
+<div id="spot"></div>
+<main class="wrap loginbox">
+  <a href="index.html"><img src="assets/logo.webp" alt="Acampadentro Enraizados" class="loginlogo"></a>
+  <form class="card" id="login">
+    <h1 class="lilita" style="margin-bottom:14px;color:var(--dk);font-size:30px">Área da liderança</h1>
+    <label class="hide" id="lEm" style="margin-bottom:12px">E-mail<input type="email" id="aEm" autocomplete="username"></label>
+    <label>Senha<input type="password" id="aPw" required autocomplete="current-password"></label>
+    <button class="btn full" style="margin-top:18px">Entrar</button>
+    <p class="err hide" id="lErr"></p>
+  </form>
+  <p style="text-align:center;margin-top:20px"><a href="index.html" style="color:var(--mu)">Voltar ao site</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/db.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

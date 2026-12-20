@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0e2412">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/fx.css">
+<link rel="stylesheet" href="css/admin.css">
+<title>Painel · Acampadentro</title>
+</head>
+<body hidden data-fx="off">
+<div id="spot"></div>
+
+<header class="atop">
+  <img src="assets/logo.webp" alt="Acampadentro Enraizados">
+  <div><h1 class="lilita">Painel da liderança</h1><small>Gerencie inscrições, pagamentos e o conteúdo do site</small></div>
+  <div class="acts"><a class="btn sm alt" href="index.html" target="_blank" rel="noopener">Ver o site</a><button class="btn sm" id="out">Sair</button></div>
+</header>
+
+<div class="layout">
+  <nav class="side" id="side" aria-label="Seções do painel">
+    <button data-v="resumo" class="on"><b>Resumo</b><small>Como estamos</small></button>
+    <button data-v="inscritos"><b>Inscritos</b><small>Quem vai e quem pagou</small><i id="nIns">0</i></button>
+    <button data-v="saude"><b>Saúde</b><small>Cuidados especiais</small><i id="nSau">0</i></button>
+    <button data-v="site"><b>Site</b><small>Editar textos e valores</small></button>
+  </nav>
+
+  <main class="main">
+    <!-- RESUMO -->
+    <section class="view on" id="v-resumo">
+      <h2 class="vt">Resumo</h2>
+      <p class="help">Uma visão geral das inscrições e dos pagamentos. Os números atualizam sozinhos quando você marca um pagamento.</p>
+      <div class="grid2">
+        <div class="box"><h3>Vagas</h3>
+          <p class="big"><b id="rIns">0</b> <span id="rDe"></span></p>
+          <div class="bar"><i id="rBarV"></i></div><small id="rLivres"></small></div>
+        <div class="box"><h3>Pagamentos</h3>
+          <p class="big"><b id="rPag">0</b> <span id="rDePag"></span></p>
+          <div class="bar"><i id="rBarP"></i></div><small id="rGrana"></small></div>
+      </div>
+      <div class="box" style="margin-bottom:16px"><h3>Precisa da sua atenção</h3><div id="rAt"></div></div>
+      <div class="grid2">
+        <div class="box"><h3>Camisetas por tamanho</h3><div id="rCam"></div></div>
+        <div class="box"><h3>Últimas inscrições</h3><div id="rUlt"></div></div>
+      </div>
+    </section>
+
+    <!-- INSCRITOS -->
+    <section class="view" id="v-inscritos">
+      <h2 class="vt">Inscritos</h2>
+      <p class="help">Clique em uma pessoa para ver todos os dados, chamar no WhatsApp e marcar o pagamento. O botão da coluna Pagamento também funciona direto na lista.</p>
+      <div class="tools">
+        <div class="fc" id="fPag"></div>
+        <input type="search" id="q" placeholder="Buscar por nome, telefone ou e-mail">
+        <button class="btn sm" id="xl">Baixar planilha Excel</button>
+      </div>
+      <div class="tbl"><table><thead><tr><th>Nome</th><th>WhatsApp</th><th>Pagamento</th><th>Saúde</th></tr></thead><tbody id="tb"></tbody></table></div>
+    </section>
+
+    <!-- SAÚDE -->
+    <section class="view" id="v-saude">
+      <h2 class="vt">Saúde e cuidados</h2>
+      <p class="help">Só aparece quem informou medicamento, alergia ou restrição. Consulte antes do acampamento ou imprima a lista para a equipe.</p>
+      <div class="tools"><div class="fc" id="fSau"></div><button class="btn sm" onclick="print()">Imprimir lista</button></div>
+      <div id="sCards" class="scards"></div>
+    </section>
+
+    <!-- SITE -->
+    <section class="view" id="v-site">
+      <h2 class="vt">Conteúdo do site</h2>
+      <p class="help">Tudo o que aparece no site público. Altere, salve e a página já mostra o novo texto.</p>
+      <form id="tCont"><div id="grupos"></div>
+        <div class="savebar"><button class="btn">Salvar alterações</button><a class="btn sm alt" href="index.html" target="_blank" rel="noopener">Ver como ficou</a></div>
+      </form>
+    </section>
+  </main>
+</div>
+
+<aside class="drawer hide" id="dr" aria-label="Detalhes da inscrição"><div class="dbg" data-close></div><div class="dpn" id="drBody"></div></aside>
+<div id="toasts" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/db.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

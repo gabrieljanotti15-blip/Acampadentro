@@ -1,0 +1,24 @@
+/* ===== PÁGINA DE INSCRIÇÃO ===== */
+.formbox{max-width:760px}
+.resumo{margin:-8px 0 20px;color:var(--mu);font-weight:800}
+.vagas{margin:0 0 22px;background:var(--dk2);border:3px solid var(--gr);border-radius:18px;padding:16px 18px}
+.vagas .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800}
+.bar{height:16px;border-radius:99px;background:#0a1a0d;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gr),var(--gr2));border-radius:99px;transition:width 1.2s}
+form{background:var(--cr);color:#17241a;border-radius:22px;padding:26px 22px;box-shadow:8px 8px 0 var(--gr);border:4px solid #fff8e3}
+fieldset{border:0;padding:0;margin:0 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+legend{font:400 24px 'Lilita One';color:var(--dk);margin-bottom:10px;padding:0}
+legend em{font-style:normal;color:#4b8a17}
+.full{grid-column:1/-1}
+.hint{grid-column:1/-1;background:#e5f3cf;border-left:6px solid var(--gr);padding:10px 14px;border-radius:8px;font-size:14px;color:#26421d}
+.chk{flex-direction:row;align-items:flex-start;gap:10px;font-weight:700}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:#4b8a17}
+.ok{text-align:center;padding:30px 14px}.ok h2{font-size:40px;color:var(--dk)}
+.pix{background:#e5f3cf;border:3px dashed var(--gr);border-radius:14px;padding:14px;margin:18px 0;word-break:break-all}
+.pix b{display:block;font:400 22px 'Lilita One';color:var(--dk)}
+@media(max-width:700px){fieldset{grid-template-columns:1fr}}
+
+.meter{position:sticky;top:72px;z-index:5;margin-bottom:18px;background:var(--dk2);border:3px solid var(--gr);border-radius:16px;padding:10px 16px}
+.meter>div:first-child{display:flex;justify-content:space-between;font-weight:800;font-size:14px}
+.meter .bar{height:10px;margin-top:6px}
+.meter.ok{border-color:var(--gr2);box-shadow:0 0 18px rgba(143,212,61,.5)}
